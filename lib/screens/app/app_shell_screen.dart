@@ -58,10 +58,11 @@ class _AppShellScreenState extends State<AppShellScreen> {
   @override
   Widget build(BuildContext context) {
     final AuthProvider authProvider = context.watch<AuthProvider>();
-    final String userName =
-        authProvider.currentUser?.displayName.isNotEmpty == true
-        ? authProvider.currentUser!.displayName
-        : 'BYAMN User';
+    final String displayName = authProvider.currentUser?.displayName ?? '';
+    final String email = authProvider.currentUser?.email ?? '';
+    final String userName = displayName.isNotEmpty
+        ? displayName
+        : (email.isNotEmpty ? email : 'BYAMN User');
     const List<Widget> pages = <Widget>[
       HomeScreen(),
       CoursesScreen(),

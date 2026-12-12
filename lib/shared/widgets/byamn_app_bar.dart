@@ -70,9 +70,11 @@ class ByamnAppBar extends StatelessWidget implements PreferredSizeWidget {
       actions: <Widget>[
         Builder(
           builder: (BuildContext context) {
-            final int notificationCount = context.select<ContentProvider, int>(
-              (ContentProvider provider) => provider.notifications.length,
-            );
+            final int notificationCount =
+                context.select<ContentProvider?, int>(
+                  (ContentProvider? provider) =>
+                      provider?.notifications.length ?? 0,
+                );
             return IconButton(
               tooltip: 'Notifications',
               onPressed: onNotificationTap,
