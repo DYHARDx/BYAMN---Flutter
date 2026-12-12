@@ -6,6 +6,7 @@ import '../../providers/content_provider.dart';
 import '../details/opportunity_detail_screen.dart';
 import '../../shared/utils/screen_util.dart';
 import '../../shared/widgets/opportunity_card.dart';
+import '../../shared/widgets/pagination_controls.dart';
 
 class InternshipsScreen extends StatelessWidget {
   const InternshipsScreen({super.key});
@@ -26,7 +27,7 @@ class InternshipsScreen extends StatelessWidget {
           children: <Widget>[
             Text(
               'Internships',
-              style: TextStyle(fontSize: 26.h, fontWeight: FontWeight.w700),
+              style: TextStyle(fontSize: 26.sp, fontWeight: FontWeight.w700),
             ),
             SizedBox(height: 10.h),
             Row(
@@ -72,9 +73,9 @@ class InternshipsScreen extends StatelessWidget {
                   crossAxisCount: AppScreenUtil.isMobile(context)
                       ? 2
                       : AppScreenUtil.adaptiveGridCount(context),
-                  childAspectRatio: AppScreenUtil.isMobile(context)
-                      ? 0.82
-                      : 1.05,
+                  mainAxisExtent: AppScreenUtil.isMobile(context)
+                      ? 260.h
+                      : 280.h,
                   crossAxisSpacing: 10.w,
                   mainAxisSpacing: 10.h,
                 ),
@@ -114,7 +115,7 @@ class InternshipsScreen extends StatelessWidget {
                   )
                   .toList(),
             SizedBox(height: 8.h),
-            _PaginationRow(
+            PaginationControls(
               page: provider.internshipPage,
               totalPages: provider.totalInternshipPages,
               onPrev: provider.previousInternshipPage,
@@ -123,34 +124,6 @@ class InternshipsScreen extends StatelessWidget {
           ],
         );
       },
-    );
-  }
-}
-
-class _PaginationRow extends StatelessWidget {
-  const _PaginationRow({
-    required this.page,
-    required this.totalPages,
-    required this.onPrev,
-    required this.onNext,
-  });
-
-  final int page;
-  final int totalPages;
-  final VoidCallback onPrev;
-  final VoidCallback onNext;
-
-  @override
-  Widget build(BuildContext context) {
-    return Row(
-      mainAxisAlignment: MainAxisAlignment.end,
-      children: <Widget>[
-        OutlinedButton(onPressed: onPrev, child: const Text('Prev')),
-        SizedBox(width: 8.w),
-        Text('Page $page / $totalPages', style: TextStyle(fontSize: 13.h)),
-        SizedBox(width: 8.w),
-        OutlinedButton(onPressed: onNext, child: const Text('Next')),
-      ],
     );
   }
 }

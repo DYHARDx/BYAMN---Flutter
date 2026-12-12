@@ -22,7 +22,23 @@ class OpportunityDetailScreen extends StatelessWidget {
         children: <Widget>[
           ClipRRect(
             borderRadius: BorderRadius.circular(16),
-            child: Image.network(item.imageUrl, height: 220.h, fit: BoxFit.cover),
+            child: Image.network(
+              item.imageUrl,
+              height: 220.h,
+              fit: BoxFit.cover,
+              errorBuilder: (_, __, ___) => Container(
+                height: 220.h,
+                color: Theme.of(
+                  context,
+                ).colorScheme.primary.withValues(alpha: 0.08),
+                alignment: Alignment.center,
+                child: Icon(
+                  Icons.image_not_supported_outlined,
+                  size: 40.h,
+                  color: Theme.of(context).colorScheme.primary,
+                ),
+              ),
+            ),
           ),
           SizedBox(height: 12.h),
           Text(item.title, style: TextStyle(fontSize: 22.h, fontWeight: FontWeight.w800)),

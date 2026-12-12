@@ -40,20 +40,15 @@ class _GridCard extends StatelessWidget {
       onTap: onTap,
       child: Card(
         clipBehavior: Clip.antiAlias,
-        margin: EdgeInsets.only(bottom: 15),
         child: Padding(
           padding: EdgeInsets.all(10.w),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: <Widget>[
-              ClipRRect(
-                borderRadius: BorderRadius.circular(12),
-                child: Image.network(
-                  item.imageUrl,
-                  height: 80.h,
-                  width: double.infinity,
-                  fit: BoxFit.cover,
-                ),
+              _OpportunityImage(
+                imageUrl: item.imageUrl,
+                height: 80.h,
+                width: double.infinity,
               ),
               SizedBox(height: 6.h),
               Row(
@@ -99,7 +94,12 @@ class _GridCard extends StatelessWidget {
                 style: TextStyle(fontSize: 14.h, fontWeight: FontWeight.w700),
               ),
               SizedBox(height: 4.h),
-              Text(item.provider, style: TextStyle(fontSize: 12.h)),
+              Text(
+                item.provider,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: TextStyle(fontSize: 12.h),
+              ),
               const Spacer(),
               Row(
                 children: <Widget>[
@@ -146,14 +146,10 @@ class _ListCard extends StatelessWidget {
           child: Row(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: <Widget>[
-              ClipRRect(
-                borderRadius: BorderRadius.circular(12),
-                child: Image.network(
-                  item.imageUrl,
-                  height: 88.h,
-                  width: 88.h,
-                  fit: BoxFit.cover,
-                ),
+              _OpportunityImage(
+                imageUrl: item.imageUrl,
+                height: 88.h,
+                width: 88.h,
               ),
               SizedBox(width: 10.w),
               Expanded(
@@ -188,6 +184,8 @@ class _ListCard extends StatelessWidget {
                     SizedBox(height: 3.h),
                     Text(
                       '${item.provider} • ${item.location}',
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
                       style: TextStyle(
                         fontSize: 12.h,
                         color: Colors.grey.shade700,
@@ -228,33 +226,71 @@ class _ListCard extends StatelessWidget {
                         ),
                       ],
                     ),
+                    if (item.tags.isNotEmpty) ...<Widget>[
+                      SizedBox(height: 6.h),
+                      Wrap(
+                        spacing: 6.w,
+                        runSpacing: 6.h,
+                        children: item.tags
+                            .take(2)
+                            .map(
+                              (String tag) => Container(
+                                padding: EdgeInsets.symmetric(
+                                  horizontal: 6.w,
+                                  vertical: 3.h,
+                                ),
+                                decoration: BoxDecoration(
+                                  color: Theme.of(
+                                    context,
+                                  ).colorScheme.primary.withValues(alpha: 0.10),
+                                  borderRadius: BorderRadius.circular(10),
+                                ),
+                                child: Text(tag, style: TextStyle(fontSize: 9.h)),
+                              ),
+                            )
+                            .toList(),
+                      ),
+                    ],
                   ],
                 ),
               ),
-              SizedBox(width: 4.w),
-              Wrap(
-                spacing: 6.w,
-                runSpacing: 6.h,
-                children: item.tags
-                    .take(2)
-                    .map(
-                      (String tag) => Container(
-                        padding: EdgeInsets.symmetric(
-                          horizontal: 6.w,
-                          vertical: 3.h,
-                        ),
-                        decoration: BoxDecoration(
-                          color: Theme.of(
-                            context,
-                          ).colorScheme.primary.withValues(alpha: 0.10),
-                          borderRadius: BorderRadius.circular(10),
-                        ),
-                        child: Text(tag, style: TextStyle(fontSize: 9.h)),
-                      ),
-                    )
-                    .toList(),
-              ),
             ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _OpportunityImage extends StatelessWidget {
+  const _OpportunityImage({
+    required this.imageUrl,
+    required this.height,
+    required this.width,
+  });
+
+  final String imageUrl;
+  final double height;
+  final double width;
+
+  @override
+  Widget build(BuildContext context) {
+    return ClipRRect(
+      borderRadius: BorderRadius.circular(12),
+      child: Image.network(
+        imageUrl,
+        height: height,
+        width: width,
+        fit: BoxFit.cover,
+        errorBuilder: (_, __, ___) => Container(
+          height: height,
+          width: width,
+          color: Theme.of(context).colorScheme.primary.withValues(alpha: 0.08),
+          alignment: Alignment.center,
+          child: Icon(
+            Icons.image_not_supported_outlined,
+            size: 24.h,
+            color: Theme.of(context).colorScheme.primary,
           ),
         ),
       ),

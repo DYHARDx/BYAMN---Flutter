@@ -6,6 +6,7 @@ import '../../providers/content_provider.dart';
 import '../details/opportunity_detail_screen.dart';
 import '../../shared/utils/screen_util.dart';
 import '../../shared/widgets/opportunity_card.dart';
+import '../../shared/widgets/pagination_controls.dart';
 
 class CoursesScreen extends StatelessWidget {
   const CoursesScreen({super.key});
@@ -26,7 +27,7 @@ class CoursesScreen extends StatelessWidget {
           children: <Widget>[
             Text(
               'Courses',
-              style: TextStyle(fontSize: 26.h, fontWeight: FontWeight.w700),
+              style: TextStyle(fontSize: 26.sp, fontWeight: FontWeight.w700),
             ),
             SizedBox(height: 10.h),
             Row(
@@ -114,7 +115,7 @@ class CoursesScreen extends StatelessWidget {
                   )
                   .toList(),
             SizedBox(height: 8.h),
-            _PaginationRow(
+            PaginationControls(
               page: provider.coursePage,
               totalPages: provider.totalCoursePages,
               onPrev: provider.previousCoursePage,
@@ -123,34 +124,6 @@ class CoursesScreen extends StatelessWidget {
           ],
         );
       },
-    );
-  }
-}
-
-class _PaginationRow extends StatelessWidget {
-  const _PaginationRow({
-    required this.page,
-    required this.totalPages,
-    required this.onPrev,
-    required this.onNext,
-  });
-
-  final int page;
-  final int totalPages;
-  final VoidCallback onPrev;
-  final VoidCallback onNext;
-
-  @override
-  Widget build(BuildContext context) {
-    return Row(
-      mainAxisAlignment: MainAxisAlignment.end,
-      children: <Widget>[
-        OutlinedButton(onPressed: onPrev, child: const Text('Prev')),
-        SizedBox(width: 8.w),
-        Text('Page $page / $totalPages', style: TextStyle(fontSize: 13.h)),
-        SizedBox(width: 8.w),
-        OutlinedButton(onPressed: onNext, child: const Text('Next')),
-      ],
     );
   }
 }
