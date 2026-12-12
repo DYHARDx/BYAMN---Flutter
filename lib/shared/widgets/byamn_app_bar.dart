@@ -1,5 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:provider/provider.dart';
+
+import '../../providers/content_provider.dart';
 
 class ByamnAppBar extends StatelessWidget implements PreferredSizeWidget {
   const ByamnAppBar({
@@ -60,17 +63,29 @@ class ByamnAppBar extends StatelessWidget implements PreferredSizeWidget {
         ),
       ),
       leading: IconButton(
+        tooltip: 'Open navigation menu',
         onPressed: onMenuTap,
         icon: const Icon(Icons.menu_rounded),
       ),
       actions: <Widget>[
-        IconButton(
-          onPressed: onNotificationTap,
-          icon: Badge(
-            backgroundColor: Colors.redAccent,
-            label: const Text('3'),
-            child: const Icon(Icons.notifications_outlined),
-          ),
+        Builder(
+          builder: (BuildContext context) {
+            final int notificationCount =
+                context.select<ContentProvider?, int>(
+                  (ContentProvider? provider) =>
+                      provider?.notifications.length ?? 0,
+                );
+            return IconButton(
+              tooltip: 'Notifications',
+              onPressed: onNotificationTap,
+              icon: Badge(
+                isLabelVisible: notificationCount > 0,
+                backgroundColor: Colors.redAccent,
+                label: Text('$notificationCount'),
+                child: const Icon(Icons.notifications_outlined),
+              ),
+            );
+          },
         ),
         SizedBox(width: 6.w),
       ],

@@ -3,6 +3,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:provider/provider.dart';
 
 import '../../models/opportunity_models.dart';
+import '../../providers/auth_provider.dart';
 import '../../providers/navigation_provider.dart';
 import '../../shared/widgets/byamn_app_bar.dart';
 import '../courses/courses_screen.dart';
@@ -13,8 +14,15 @@ import '../notifications/notifications_screen.dart';
 import '../profile/profile_screen.dart';
 import 'section_screen.dart';
 
-class AppShellScreen extends StatelessWidget {
+class AppShellScreen extends StatefulWidget {
   const AppShellScreen({super.key});
+
+  @override
+  State<AppShellScreen> createState() => _AppShellScreenState();
+}
+
+class _AppShellScreenState extends State<AppShellScreen> {
+  final GlobalKey<ScaffoldState> _scaffoldKey = GlobalKey<ScaffoldState>();
 
   void _openSection(BuildContext context, String title, OpportunityType type) {
     Navigator.of(context).push(
@@ -49,7 +57,12 @@ class AppShellScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final GlobalKey<ScaffoldState> scaffoldKey = GlobalKey<ScaffoldState>();
+    final AuthProvider authProvider = context.watch<AuthProvider>();
+    final String displayName = authProvider.currentUser?.displayName ?? '';
+    final String email = authProvider.currentUser?.email ?? '';
+    final String userName = displayName.isNotEmpty
+        ? displayName
+        : (email.isNotEmpty ? email : 'BYAMN User');
     const List<Widget> pages = <Widget>[
       HomeScreen(),
       CoursesScreen(),
@@ -67,10 +80,10 @@ class AppShellScreen extends StatelessWidget {
         ];
 
         return Scaffold(
-          key: scaffoldKey,
+          key: _scaffoldKey,
           appBar: ByamnAppBar(
             title: titles[navigation.currentIndex],
-            onMenuTap: () => scaffoldKey.currentState?.openDrawer(),
+            onMenuTap: () => _scaffoldKey.currentState?.openDrawer(),
             onNotificationTap: () => _openNotifications(context),
           ),
           drawer: Drawer(
@@ -93,11 +106,14 @@ class AppShellScreen extends StatelessWidget {
                       children: <Widget>[
                         const CircleAvatar(child: Icon(Icons.person_outline)),
                         SizedBox(width: 10.w),
-                        Text(
-                          'Sign In',
-                          style: TextStyle(
-                            fontSize: 16.h,
-                            color: Colors.white,
+                        Expanded(
+                          child: Text(
+                            userName,
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: TextStyle(
+                              fontSize: 16.sp,
+                              color: Colors.white,
                             fontWeight: FontWeight.w700,
                           ),
                         ),
